@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTEC Creative Media | Batool Shamlakh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --secondary: #7000ff;
+            --dark: #050505;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+            --card-bg: #111111;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--dark); color: #fff; line-height: 1.6; overflow-x: hidden; }
+
+        .bg-gradient {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1a103d 0%, #050505 100%);
+            z-index: -1;
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7), var(--dark)),
+                        url('https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        header h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .about-section {
+            padding: 100px 8%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image-placeholder {
+            background: #1a0b3c;
+            height: 400px;
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .about-content h2 {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            text-align: right;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .skill-item {
+            background: rgba(20, 10, 40, 0.6);
+            padding: 12px 20px;
+            border-right: 4px solid var(--secondary);
+            font-size: 0.95rem;
+            color: #eee;
+        }
+
+        .modules-section {
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .modules-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .module-card {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 50px 30px;
+            border: 1px solid #222;
+            transition: 0.4s;
+            cursor: pointer;
+        }
+
+        .module-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 242, 255, 0.1);
+        }
+
+        .module-icon { font-size: 4rem; margin-bottom: 25px; display: block; }
+
+        .module-card h3 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .module-card p {
+            color: #aaa;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            min-height: 60px;
+        }
+
+        .gallery-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* Modals & Gallery Styling */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.98); z-index: 2000; justify-content: center; align-items: center; padding: 20px;
+        }
+        .modal-content {
+            background: #0a0a0a; border: 1px solid var(--primary); border-radius: 30px;
+            max-width: 1100px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 50px; position: relative;
+        }
+        .modal-content::-webkit-scrollbar { width: 8px; }
+        .modal-content::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        .close-btn { position: absolute; top: 20px; left: 20px; font-size: 2.5rem; cursor: pointer; color: var(--primary); z-index: 10; }
+
+        .modal-header-desc {
+            color: #bbb;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+        }
+
+        .modal-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .gallery-box {
+            background: #1a1a1a;
+            height: 220px;
+            border-radius: 20px;
+            border: 1px solid #333;
+            overflow: hidden;
+            position: relative;
+            transition: 0.3s;
+        }
+        
+        .gallery-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .gallery-box:hover { border-color: var(--primary); }
+        .gallery-box:hover img { transform: scale(1.1); }
+
+        .gallery-label {
+            font-size: 1rem;
+            color: var(--primary);
+            font-weight: bold;
+            padding-right: 5px;
+        }
+
+        /* Interactive Zone */
+        .interactive-zone {
+            padding: 80px 10%;
+            text-align: center;
+            background: rgba(112, 0, 255, 0.02);
+            border-radius: 50px;
+            margin: 40px 5%;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .skill-bubbles {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .bubble {
+            padding: 15px 25px;
+            border-radius: 50px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+            color: #ccc;
+        }
+
+        .bubble:hover, .bubble.active {
+            background: var(--primary);
+            color: var(--dark);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        #skill-display {
+            margin-top: 40px;
+            min-height: 150px;
+            padding: 30px;
+            border-radius: 20px;
+            background: rgba(0,0,0,0.3);
+            border-right: 5px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        footer {
+            padding: 100px 10%;
+            text-align: center;
+            background: #000;
+            border-top: 2px solid var(--secondary);
+        }
+
+        .signature {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @media (max-width: 992px) {
+            .about-section { grid-template-columns: 1fr; }
+            .about-image-placeholder { height: 250px; order: 2; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+
+    <header>
+        <h1>BTEC Creative Media</h1>
+        <p style="font-size: 1.4rem; color: #ccc;">انجازاتنا لعام 2026 - مدرسة تلاع العلي الثانوية للبنات</p>
+    </header>
+
+    <section class="about-section">
+        <div class="about-image-placeholder"></div>
+        <div class="about-content">
+            <h2>عن التخصص</h2>
+            <p>تخصص الوسائط الإبداعية (BTEC Creative Media) ليس مجرد دراسة، بل هو رحلة في عالم الصناعة الرقمية. نركز على تطوير المهارات العملية التي يتطلبها سوق العمل العالمي.</p>
+            <p>يمنح هذا المسار الطالب عند تخرجه شهادة دبلوم دولية معتمدة تمكنه من الانخراط فوراً في سوق العمل وبدء مسيرته المهنية.</p>
+            <div class="skills-grid">
+                <div class="skill-item">التصميم والطباعة</div>
+                <div class="skill-item">مونتاج الفيديو الاحترافي</div>
+                <div class="skill-item">التصوير الفوتوغرافي</div>
+                <div class="skill-item">الموشن جرافيك 2D/3D</div>
+                <div class="skill-item">برمجة الويب والالعاب</div>
+                <div class="skill-item">صناعة الفيديو والافلام</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="modules-section">
+        <h2>المواد التخصصية</h2>
+        <div class="modules-grid">
+            <div class="module-card" onclick="openModal('design-modal')">
+                <span class="module-icon">🎨</span>
+                <h3>التصميم الجرافيكي</h3>
+                <p>بناء الهوية البصرية والشعارات من الفكرة وحتى التنفيذ النهائي.</p>
+                <span class="gallery-link">إضغط لعرض المعرض ←</span>
+            </div>
+
+            <div class="module-card" onclick="openModal('edit-modal')">
+                <span class="module-icon">🎬</span>
+                <h3>المونتاج الرقمي</h3>
+                <p>إتقان برامج Adobe Premiere و CapCut لإخراج محتوى فيديو احترافي.</p>
+                <span class="gallery-link">إضغط لعرض المعرض ←</span>
+            </div>
+
+            <div class="module-card" onclick="openModal('print-modal')">
+                <span class="module-icon">🖨️</span>
+                <h3>مادة الطباعة</h3>
+                <p>تقنيات فصل الألوان، التغليف، وتجهيز الملفات للطباعة التجارية.</p>
+                <span class="gallery-link">إضغط لعرض المعرض ←</span>
+            </div>
+
+            <div class="module-card" onclick="openModal('photo-modal')">
+                <span class="module-icon">📸</span>
+                <h3>التصوير الفوتوغرافي</h3>
+                <p>فنون الإضاءة والتكوين بعدسات احترافية.</p>
+                <span class="gallery-link">إضغط لعرض المعرض ←</span>
+            </div>
+
+            <div class="module-card" onclick="openModal('motion-modal')">
+                <span class="module-icon">✨</span>
+                <h3>الموشن والأنيميشن</h3>
+                <p>تحريك الأفكار وتحويل الرسوم إلى قصص حركية مبهرة.</p>
+                <span class="gallery-link">إضغط لعرض المعرض ←</span>
+            </div>
+
+            <div class="module-card" onclick="openModal('web-modal')">
+                <span class="module-icon">💻</span>
+                <h3>الالعاب والويب</h3>
+                <p>بناء المنصات الرقمية وتصميم الالعاب الرقمية.</p>
+                <span class="gallery-link">إضغط لعرض المعرض ←</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals (المعارض المحدثة) -->
+
+    <!-- 1. التصميم الجرافيكي -->
+    <div id="design-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('design-modal')">&times;</span>
+            <h2 style="color:var(--primary)">معرض التصميم الجرافيكي</h2>
+            <p class="modal-header-desc">نركز في هذه المادة على بناء الهويات البصرية والشعارات المبتكرة باستخدام برمجيات Adobe الاحترافية.</p>
+            <div class="modal-gallery">
+                <div class="gallery-item-wrapper"><div class="gallery-box"><img src="almas.JPEG"></div><div class="gallery-label">شعار براند</div></div>
+                <div class="gallery-item-wrapper"><div class="gallery-box"><img src="coffee.JPEG"></div><div class="gallery-label">هوية بصرية</div></div>
+                <div class="gallery-item-wrapper"><div class="gallery-box"><img src="arts.JPEG"></div><div class="gallery-label">بوستر فني</div></div>
+                <div class="gallery-item-wrapper"><div class="gallery-box"><img src="gym.JPEG"></div><div class="gallery-label">سوشيال ميديا</div></div>
+                <div class="gallery-item-wrapper"><div class="gallery-box"><img src="drawing.JPEG"></div><div class="gallery-label">رسم رقمي</div></div>
+                <div class="gallery-item-wrapper"><div class="gallery-box"><img src="horya.JPEG"></div><div class="gallery-label">تصميم خطي</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. المونتاج الرقمي -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('edit-modal')">&times;</span>
+            <h2 style="color:var(--primary)">معرض المونتاج الرقمي</h2>
+            <p class="modal-header-desc">إتقان فنون القص وتعديل الفيديو وتصحيح الألوان لإخراج أعمال مرئية متكاملة.</p>
+            <div class="modal-gallery">
+                <div class="gallery-item-wrapper"><div class="gallery-box"><img src="رابط_صورتك"></div><div class="gallery-label">فيلم وثائقي</div></div>
+                <div class="gallery-item-wrapper"><div class="gallery-box"><img src="رابط_صورتك"></div><div class="gallery-label">فيديو ترويجي</div></div>
+                <div class="gallery-item-wrapper"><div class="gallery-box"><img src="رابط_صورتك"></div><div class="gallery-label">تعديل ألوان</div></div>
+                <div class="gallery-item-wrapper"><div class="gallery-box"><img src="رابط_صورتك"></div><div class="gallery-label">انتقالات بصرية</div></div>
+                <div class="gallery-item-wrapper"><div class="gallery-box"><img src="رابط_صورتك"></div><div class="gallery-label">هندسة صوت</div></div>
+                <div class="gallery-item-wrapper"><div class="gallery-box"><img src="رابط_صورتك"></div><div class="gallery-label">خلف الكواليس</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. مادة الطباعة -->
+    <div id="print-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('print-modal')">&times;</span>
+            <h2 style="color:var(--primary)">معرض مادة الطباعة</h2>
+            <p class="modal-header-desc">تحويل التصاميم الرقمية إلى منتجات ملموسة عبر دراسة أنظمة CMYK وفنون التغليف.</p>
+            <div class="modal-gallery">
+                <div class="gallery-item-wrapper"><div class="gallery-box"><img src="رابط_صورتك"></div><div class="gallery-label">مشروع التغليف</div></div>
+                <div class="gallery-item-wrapper"><div class="gallery-box"><img src="رابط_صورتك"></div><div class="gallery-label">بوستر مطبوع</div></div>
+                <div class="gallery-item-wrapper"><div class="gallery-box"><img src="رابط_صورتك"></div><div class="gallery-label">تجربة ألوان</div></div>
+                <div class="gallery-item-wrapper"><div class="gallery-box"><img src="رابط_صورتك"></div><div class="gallery-label">تصميم مجلة</div></div>
+                <div class="gallery-item-wrapper"><div class="gallery-box"><img src="رابط_صورتك"></div><div class="gallery-label">كرت شخصي</div></div>
+                <div class="gallery-item-wrapper"><div class="gallery-box"><img src="رابط_صورتك"></div><div class="gallery-label">مطوية إعلانية</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- وبالمثل لباقي المواد -->
+    <div id="photo-modal" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('photo-modal')">&times;</span><h2 style="color:var(--primary)">معرض التصوير</h2><p class="modal-header-desc">فنون الإضاءة والتكوين والتقاط الصور الاحترافية.</p><div class="modal-gallery"><div class="gallery-item-wrapper"><div class="gallery-box"></div><div class="gallery-label">لقطة فنية</div></div><div class="gallery-item-wrapper"><div class="gallery-box"></div><div class="gallery-label">بورتريه</div></div><div class="gallery-item-wrapper"><div class="gallery-box"></div><div class="gallery-label">طبيعة</div></div><div class="gallery-item-wrapper"><div class="gallery-box"></div><div class="gallery-label">منتجات</div></div><div class="gallery-item-wrapper"><div class="gallery-box"></div><div class="gallery-label">استوديو</div></div><div class="gallery-item-wrapper"><div class="gallery-box"></div><div class="gallery-label">تجريد</div></div></div></div></div>
+    <div id="motion-modal" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('motion-modal')">&times;</span><h2 style="color:var(--primary)">معرض الموشن جرافيك</h2><p class="modal-header-desc">بث الحياة في الرسوم والأشكال عبر التحريك المبتكر.</p><div class="modal-gallery"><div class="gallery-item-wrapper"><div class="gallery-box"></div><div class="gallery-label">تحريك شعار</div></div><div class="gallery-item-wrapper"><div class="gallery-box"></div><div class="gallery-label">انفوجرافيك</div></div><div class="gallery-item-wrapper"><div class="gallery-box"></div><div class="gallery-label">مؤثرات</div></div><div class="gallery-item-wrapper"><div class="gallery-box"></div><div class="gallery-label">2D Animation</div></div><div class="gallery-item-wrapper"><div class="gallery-box"></div><div class="gallery-label">مقدمة قناة</div></div><div class="gallery-item-wrapper"><div class="gallery-box"></div><div class="gallery-label">إعلان</div></div></div></div></div>
+    <div id="web-modal" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('web-modal')">&times;</span><h2 style="color:var(--primary)">معرض الألعاب والويب</h2><p class="modal-header-desc">بناء المنصات الرقمية وتجارب الألعاب التفاعلية.</p><div class="modal-gallery"><div class="gallery-item-wrapper"><div class="gallery-box"></div><div class="gallery-label">واجهة موقع</div></div><div class="gallery-item-wrapper"><div class="gallery-box"></div><div class="gallery-label">لعبة رقمية</div></div><div class="gallery-item-wrapper"><div class="gallery-box"></div><div class="gallery-label">تجربة مستخدم</div></div><div class="gallery-item-wrapper"><div class="gallery-box"></div><div class="gallery-label">تطبيق</div></div><div class="gallery-item-wrapper"><div class="gallery-box"></div><div class="gallery-label">نموذج ويب</div></div><div class="gallery-item-wrapper"><div class="gallery-box"></div><div class="gallery-label">برمجة</div></div></div></div></div>
+
+    <section class="interactive-zone">
+        <h2 style="color: var(--primary);">استكشف مهاراتنا التطبيقية</h2>
+        <div class="skill-bubbles">
+            <div class="bubble" onclick="showSkill('adobe')">برمجيات Adobe</div>
+            <div class="bubble" onclick="showSkill('market')">تحليل سوق العمل</div>
+            <div class="bubble" onclick="showSkill('production')">إدارة الإنتاج</div>
+            <div class="bubble" onclick="showSkill('cmyk')">فصل الألوان</div>
+            <div class="bubble" onclick="showSkill('story')">بناء السيناريو</div>
+        </div>
+        <div id="skill-display">إختر مهارة من الأعلى لتكتشف إبداعنا..</div>
+    </section>
+
+    <footer>
+        <div class="signature">بتول مروان شملخ</div>
+        <p style="color: var(--primary); margin-top: 15px; font-weight: bold;">نسعى دائما للمركز الاول على المملكة - BTEC Creative Media</p>
+        <p style="margin-top: 40px; font-size: 0.8rem; color: #333;">&copy; 2026 جميع الحقوق محفوظة لبتول شملخ</p>
+    </footer>
+
+    <script>
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if(modal) {
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        window.onclick = function(event) {
+            if (event.target.className === 'modal') {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+        const skillData = {
+            'adobe': 'نتمكن من حزمة Adobe كاملة لتحويل الخيال إلى واقع بصري احترافي.',
+            'market': 'دراستنا تعتمد على نماذج حقيقية من سوق العمل لجعلنا جاهزين للتوظيف.',
+            'production': 'نتعلم كيف ندير المشروع من الفكرة وحتى التسليم النهائي للعميل.',
+            'cmyk': 'في مادة الطباعة نتقن تجهيز الملفات التقنية لضمان جودة المنتج.',
+            'story': 'نتعلم فن سرد القصص لجذب الجمهور والتأثير فيه.'
+        };
+        function showSkill(key) {
+            const display = document.getElementById('skill-display');
+            display.style.opacity = 0;
+            setTimeout(() => {
+                display.innerText = skillData[key];
+                display.style.opacity = 1;
+                document.querySelectorAll('.bubble').forEach(b => b.classList.remove('active'));
+                event.target.classList.add('active');
+            }, 300);
+        }
+    </script>
+</body>
+</html>
